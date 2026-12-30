@@ -32,6 +32,7 @@ export default defineConfig({
 					label: 'Tutorials',
 					collapsed: true,
 					items: [
+						{ label: 'All tutorials', slug: 'tutorials' },
 						{
 							label: 'Physics',
 							items: [
