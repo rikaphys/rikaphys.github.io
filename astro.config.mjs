@@ -30,24 +30,29 @@ export default defineConfig({
 				{ label: 'Projects', slug: 'projects' },
 				{
 					label: 'Tutorials',
+					collapsed: true,
 					items: [
 						{
 							label: 'Physics',
 							items: [
 								{
 									label: 'I. Particle Physics',
+									collapsed: true,
 									items: [{ autogenerate: { directory: 'tutorials/physics/particle' } }],
 								},
 								{
 									label: 'II. Fermion Physics',
+									collapsed: true,
 									items: [{ autogenerate: { directory: 'tutorials/physics/fermion' } }],
 								},
 								{
 									label: 'III. Boson Physics',
+									collapsed: true,
 									items: [{ autogenerate: { directory: 'tutorials/physics/boson' } }],
 								},
 								{
 									label: 'IV. Advanced Physics',
+									collapsed: true,
 									items: [{ autogenerate: { directory: 'tutorials/physics/advanced' } }],
 								},
 							],
