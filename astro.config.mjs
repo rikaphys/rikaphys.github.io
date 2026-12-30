@@ -29,23 +29,28 @@ export default defineConfig({
 			sidebar: [
 				{ label: 'Projects', slug: 'projects' },
 				{
-					label: 'Physics Tutorial',
+					label: 'Tutorials',
 					items: [
 						{
-							label: 'I. Particle Physics',
-							items: [{ autogenerate: { directory: 'tutorials/physics/particle' } }],
-						},
-						{
-							label: 'II. Fermion Physics',
-							items: [{ autogenerate: { directory: 'tutorials/physics/fermion' } }],
-						},
-						{
-							label: 'III. Boson Physics',
-							items: [{ autogenerate: { directory: 'tutorials/physics/boson' } }],
-						},
-						{
-							label: 'IV. Advanced Physics',
-							items: [{ autogenerate: { directory: 'tutorials/physics/advanced' } }],
+							label: 'Physics',
+							items: [
+								{
+									label: 'I. Particle Physics',
+									items: [{ autogenerate: { directory: 'tutorials/physics/particle' } }],
+								},
+								{
+									label: 'II. Fermion Physics',
+									items: [{ autogenerate: { directory: 'tutorials/physics/fermion' } }],
+								},
+								{
+									label: 'III. Boson Physics',
+									items: [{ autogenerate: { directory: 'tutorials/physics/boson' } }],
+								},
+								{
+									label: 'IV. Advanced Physics',
+									items: [{ autogenerate: { directory: 'tutorials/physics/advanced' } }],
+								},
+							],
 						},
 					],
 				},
