@@ -36,6 +36,7 @@ export default defineConfig({
 						{
 							label: 'Physics',
 							items: [
+								{ label: 'Overview', slug: 'tutorials/physics' },
 								{
 									label: 'I. Particle Physics',
 									collapsed: true,
