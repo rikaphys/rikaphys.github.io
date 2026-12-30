@@ -33,19 +33,19 @@ export default defineConfig({
 					items: [
 						{
 							label: 'I. Particle Physics',
-							items: [{ autogenerate: { directory: 'tutorial/particle-physics' } }],
+							items: [{ autogenerate: { directory: 'tutorials/physics/particle' } }],
 						},
 						{
 							label: 'II. Fermion Physics',
-							items: [{ autogenerate: { directory: 'tutorial/fermion-physics' } }],
+							items: [{ autogenerate: { directory: 'tutorials/physics/fermion' } }],
 						},
 						{
 							label: 'III. Boson Physics',
-							items: [{ autogenerate: { directory: 'tutorial/boson-physics' } }],
+							items: [{ autogenerate: { directory: 'tutorials/physics/boson' } }],
 						},
 						{
 							label: 'IV. Advanced Physics',
-							items: [{ autogenerate: { directory: 'tutorial/advanced-physics' } }],
+							items: [{ autogenerate: { directory: 'tutorials/physics/advanced' } }],
 						},
 					],
 				},
