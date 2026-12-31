@@ -1,0 +1,28 @@
+---
+/**
+ * A launched ball under gravity, simulated with semi-implicit Euler and drawn
+ * against the exact path. A slider changes the time step.
+ *
+ * Usage in an .mdx page:
+ *   <TimeStep />
+ *   <TimeStep step={0.3} />
+ */
+import './widgets.css';
+
+interface Props {
+	/** Starting time step in seconds, from 0.01 to 0.5. Reset returns to it. */
+	step?: number;
+}
+
+const { step = 0.1 } = Astro.props;
+---
+
+<time-step class="widget not-content" data-step={step}>
+	<noscript>This interactive diagram needs JavaScript.</noscript>
+</time-step>
+
+<script>
+	import { TimeStep } from './time-step';
+
+	if (!customElements.get('time-step')) customElements.define('time-step', TimeStep);
+</script>

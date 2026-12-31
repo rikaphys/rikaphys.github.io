@@ -1,0 +1,83 @@
+/* Shared styles for the widgets in this folder. Colors come from Starlight's theme variables. */
+
+.widget {
+	display: block;
+	margin-block: 1.5rem;
+	padding: 0.75rem;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.5rem;
+	background: var(--sl-color-gray-6);
+	font-size: var(--sl-text-sm);
+}
+
+.widget canvas {
+	display: block;
+	width: 100%;
+}
+
+.widget-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1.25rem;
+	margin-top: 0.75rem;
+}
+
+.widget-controls:empty {
+	display: none;
+}
+
+.widget-slider {
+	display: flex;
+	flex: 1 1 16rem;
+	align-items: center;
+	gap: 0.6rem;
+	color: var(--sl-color-white);
+}
+
+.widget-slider input {
+	flex: 1;
+	min-width: 6rem;
+	accent-color: var(--sl-color-accent);
+}
+
+.widget-slider output {
+	min-width: 4em;
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+
+.widget-button {
+	padding: 0.3rem 0.9rem;
+	border: 1px solid var(--sl-color-gray-4);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--sl-color-white);
+	font: inherit;
+	cursor: pointer;
+}
+
+.widget-button:hover {
+	border-color: var(--sl-color-text-accent);
+}
+
+.widget-readout {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.25rem;
+	margin-top: 0.6rem;
+	color: var(--sl-color-gray-2);
+	font-variant-numeric: tabular-nums;
+}
+
+.widget-readout:empty {
+	display: none;
+}
+
+/* Text colors that match the canvas drawing in each theme. */
+.widget-color-text { color: var(--sl-color-white); }
+.widget-color-orange { color: var(--sl-color-orange); }
+.widget-color-blue { color: var(--sl-color-blue-high); }
+.widget-color-green { color: var(--sl-color-green); }
+:root[data-theme='light'] .widget-color-orange { color: var(--sl-color-orange-high); }
+:root[data-theme='light'] .widget-color-green { color: var(--sl-color-green-high); }

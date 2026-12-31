@@ -1,0 +1,29 @@
+---
+/**
+ * Interactive vector addition. Drag the tips of a and b.
+ *
+ * Usage in an .mdx page:
+ *   <VectorAddition />
+ *   <VectorAddition a={[-2, 1]} b={[1, -2]} />
+ */
+import './widgets.css';
+
+interface Props {
+	/** Starting tip of vector a, as [x, y]. */
+	a?: [number, number];
+	/** Starting tip of vector b, as [x, y]. */
+	b?: [number, number];
+}
+
+const { a = [3, 1], b = [1, 2] } = Astro.props;
+---
+
+<vector-addition class="widget not-content" data-a={a.join(',')} data-b={b.join(',')}>
+	<noscript>This interactive diagram needs JavaScript.</noscript>
+</vector-addition>
+
+<script>
+	import { VectorAddition } from './vector-addition';
+
+	if (!customElements.get('vector-addition')) customElements.define('vector-addition', VectorAddition);
+</script>
