@@ -1,0 +1,8 @@
+/*
+ * Starlight limits images and SVGs in page content to their container's width.
+ * KaTeX draws some symbols (vector arrows, square roots, wide accents) as SVGs
+ * inside zero-width boxes, so that limit shrinks them to nothing. Lift it for KaTeX.
+ */
+.sl-markdown-content .katex svg {
+	max-width: none;
+}

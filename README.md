@@ -11,32 +11,24 @@ Source of [rikaphys.github.io](https://rikaphys.github.io), built with [Astro St
 | `npm run build`   | Build the site into `dist/`                     |
 | `npm run preview` | Serve the built site locally                    |
 
+## Writing pages
+
+**The [writing guide](https://rikaphys.github.io/writing-guide/)** ([source](src/content/docs/writing-guide.mdx)) shows everything you can use on a tutorial page, ready to copy: starting a new page, text, Lua code, math, images, callouts, Starlight components and widgets, plus a checklist before publishing. It isn't in the sidebar, the site search or search engines. Locally, it's at http://localhost:4321/writing-guide/ while `npm run dev` runs.
+
+**Every new widget or component must also be added to the writing guide**, with its import line, its options and an example.
+
 ## Where things are
 
 - `src/content/docs/`: the pages. The file path is the web address.
 - `astro.config.mjs`: site title, sidebar, Markdown plugins (KaTeX math).
+- `tsconfig.json`: the import aliases `@components/` (for `src/components/`) and `@assets/` (for `src/assets/`), so the same import line works from any page.
 - `src/components/ThemeProvider.astro`: makes dark mode the default.
+- `src/styles/katex.css`: lets KaTeX's drawn symbols (vector arrows, square roots) show inside Starlight pages.
 - `src/components/widgets/`: interactive widgets for tutorial pages.
 
-## Interactive widgets
+## Building widgets
 
-Widgets are small canvas diagrams written in plain TypeScript, with no UI framework. Each one is an Astro component you can place in an `.mdx` page:
-
-```mdx
-import VectorAddition from '../../../../components/widgets/VectorAddition.astro';
-
-<VectorAddition />
-<VectorAddition a={[-2, 1]} b={[1, -2]} />
-```
-
-Widgets only work in `.mdx` pages, not `.md`: rename the file to use one. The import path is relative to the page.
-
-Available widgets:
-
-- `VectorAddition`: drag the tips of **a** and **b**; shows **a + b**, the lengths and the dot product. Props: `a`, `b` (starting tips as `[x, y]`).
-- `TimeStep`: a launched ball simulated with semi-implicit Euler against the exact path; a slider sets the time step. Prop: `step` (starting time step in seconds).
-
-The test page [/widget-test/](src/content/docs/widget-test.mdx) shows every widget, two copies each. It isn't in the sidebar or the site search.
+Widgets are small canvas diagrams written in plain TypeScript, with no UI framework. Each one is an Astro component used in `.mdx` pages; how to use them is in the writing guide. This section covers how they're built.
 
 ### How the folder is organized
 
@@ -113,7 +105,7 @@ Each widget is a custom HTML element, so every copy on a page keeps its own stat
    </script>
    ```
 
-3. **Add it to the test page** ([src/content/docs/widget-test.mdx](src/content/docs/widget-test.mdx)), run `npm run dev` and open http://localhost:4321/widget-test/. Check it in both themes, at phone width and with the keyboard.
+3. **Add it to the writing guide** ([src/content/docs/writing-guide.mdx](src/content/docs/writing-guide.mdx)), in the Widgets section: the import line (`import MyWidget from '@components/widgets/MyWidget.astro';`), a table of its options and an example. Show two copies of it, so you can check that they work independently. Then run `npm run dev` and open http://localhost:4321/writing-guide/. Check it in both themes, at phone width and with the keyboard.
 
 Things to keep in mind:
 
@@ -122,19 +114,3 @@ Things to keep in mind:
 - With reduced motion, the loop never starts. An animated widget should still show something meaningful without it, usually the end state. Override `motionChanged()` to react when the setting changes (see `time-step.ts`).
 - Put values in the readout (`this.readout`) as text, not only on the canvas, so screen readers can reach them.
 - Add to `base.ts` only what more than one widget needs.
-
-## Adding a tutorial page
-
-Create a Markdown file in a section folder, for example `src/content/docs/tutorials/physics/particle/my-page.md`:
-
-```md
----
-title: My page
-description: One-sentence summary.
-sidebar:
-  order: 2 # lower numbers come first; the section Overview is 0
-draft: true # visible in `npm run dev` only; remove to publish
----
-```
-
-The page appears in its section's sidebar on its own. Math uses `$...$` and `$$...$$`, code blocks take a language (```` ```lua ````), and images go in `src/assets/`.

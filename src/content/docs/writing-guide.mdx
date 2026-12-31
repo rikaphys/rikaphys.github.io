@@ -1,0 +1,646 @@
+---
+title: Writing guide
+description: Everything you can use when writing a tutorial page, ready to copy.
+# Not in the sidebar (the sidebar is listed in astro.config.mjs), and kept out of site search.
+pagefind: false
+# Ask search engines not to index it either.
+head:
+  - tag: meta
+    attrs:
+      name: robots
+      content: noindex
+---
+
+import { Image } from 'astro:assets';
+import { Steps, Tabs, TabItem, FileTree, LinkCard } from '@astrojs/starlight/components';
+import VectorAddition from '@components/widgets/VectorAddition.astro';
+import TimeStep from '@components/widgets/TimeStep.astro';
+import freeBody from '@assets/free-body-diagram.svg';
+
+Everything you can use on a tutorial page. Each box holds code to copy, and the result appears right below it. The import paths work from any page.
+
+## 1. New page
+
+### Starter page
+
+Copy this into a new file, change the text, and preview it with `npm run dev`.
+
+```mdx title="src/content/docs/tutorials/physics/particle/forces.mdx" wrap
+---
+title: Forces
+description: What a force is and how forces add up.
+sidebar:
+  order: 2
+draft: true
+---
+
+import VectorAddition from '@components/widgets/VectorAddition.astro';
+
+A force is a push or a pull. Forces are vectors: they have a size and a direction.
+
+## Adding forces
+
+When two forces act on the same body, the total force is their vector sum:
+
+$$
+\vec{F} = \vec{F}_1 + \vec{F}_2
+$$
+
+<VectorAddition />
+```
+
+### Frontmatter fields
+
+The block between the two `---` lines at the top of a page.
+
+| Field           | What it does                                                                                                   |
+| --------------- | -------------------------------------------------------------------------------------------------------------- |
+| `title`         | Required. The heading at the top of the page, its name in the sidebar and the browser tab.                     |
+| `description`   | One sentence on what the page teaches. Used by search engines and link previews.                               |
+| `sidebar.order` | Position in the section's sidebar group. Lower numbers come first; the section's Overview is 0.                |
+| `sidebar.label` | Optional. A shorter name for the sidebar when the title is long.                                               |
+| `draft`         | `true` shows the page only in `npm run dev` and leaves it out of the published site. Delete the line to publish. |
+
+### .md or .mdx
+
+- **`.md`** covers text, Lua code, math, images with captions, callouts and collapsible sections.
+- **`.mdx`** is needed for anything that starts with an `import` line: Starlight components, widgets and images at a set width.
+- Renaming a page from `.md` to `.mdx` keeps its address.
+- In `.mdx`, `{` and `<` in ordinary text are read as code. Put them in math or inline code instead: `$a < b$`. Write comments as `{/* like this */}`, not `<!-- -->`.
+
+### Where the file goes
+
+Each tutorial section has its own folder, and the file's path is the page's address. A page added there appears in that section's sidebar on its own.
+
+<FileTree>
+- src/content/docs/tutorials/physics/
+  - particle/ I. Particle Physics
+    - index.md the section's Overview, at /tutorials/physics/particle/
+    - **forces.mdx** a new page, at /tutorials/physics/particle/forces/
+  - fermion/ II. Fermion Physics
+  - boson/ III. Boson Physics
+  - advanced/ IV. Advanced Physics
+</FileTree>
+
+The file name becomes part of the address, so settle on it before publishing.
+
+## 2. Text
+
+### Headings
+
+```md wrap
+### Newton's first law
+
+#### A detail
+```
+
+### Newton's first law
+
+#### A detail
+
+`##` starts a main section and `###` a sub-section. Both appear in the "On this page" list, with sub-sections indented: the example above added "Newton's first law" to this page's list. `####` and smaller don't appear there. Don't use `#`: the page title is already the top heading.
+
+### Bold and italics
+
+```md wrap
+**Inertia** is the tendency of a body to stay *at rest* or keep moving in a straight line.
+```
+
+**Inertia** is the tendency of a body to stay *at rest* or keep moving in a straight line.
+
+### Lists
+
+```md wrap
+- Mass is measured in kilograms.
+- Force is measured in newtons.
+  - One newton accelerates one kilogram at one metre per second squared.
+
+1. Draw the body.
+2. Draw every force acting on it.
+3. Add the forces as vectors.
+```
+
+- Mass is measured in kilograms.
+- Force is measured in newtons.
+  - One newton accelerates one kilogram at one metre per second squared.
+
+1. Draw the body.
+2. Draw every force acting on it.
+3. Add the forces as vectors.
+
+### Links
+
+```md wrap
+- Another page: [Particle Physics](/tutorials/physics/particle/)
+- A section on this page: [Math](#4-math)
+- A section on another page: [the list of sections](/tutorials/physics/#sections)
+- Another site: [LÖVE](https://love2d.org)
+```
+
+- Another page: [Particle Physics](/tutorials/physics/particle/)
+- A section on this page: [Math](#4-math)
+- A section on another page: [the list of sections](/tutorials/physics/#sections)
+- Another site: [LÖVE](https://love2d.org)
+
+Links to pages start with `/` and end with `/`. A section's link name is its heading in lowercase, with spaces turned into dashes and punctuation removed. Hover over a heading and click the link icon beside it to get the exact address.
+
+### Tables
+
+```md wrap
+| Quantity     | Symbol | Unit  |
+| ------------ | ------ | ----- |
+| Mass         | $m$    | kg    |
+| Acceleration | $a$    | m/s²  |
+| Force        | $F$    | N     |
+```
+
+| Quantity     | Symbol | Unit  |
+| ------------ | ------ | ----- |
+| Mass         | $m$    | kg    |
+| Acceleration | $a$    | m/s²  |
+| Force        | $F$    | N     |
+
+### Footnotes
+
+```md wrap
+Near Earth's surface, $g$ is about 9.81 m/s².[^g]
+
+[^g]: It ranges from about 9.78 m/s² at the equator to about 9.83 m/s² at the poles.
+```
+
+Near Earth's surface, $g$ is about 9.81 m/s².[^g]
+
+[^g]: It ranges from about 9.78 m/s² at the equator to about 9.83 m/s² at the poles.
+
+The footnote text is collected at the bottom of the page. Use footnotes for side details that would interrupt the explanation.
+
+## 3. Lua code
+
+### Plain block
+
+````md wrap
+```lua
+local g = 9.81
+print("g =", g)
+```
+````
+
+```lua
+local g = 9.81
+print("g =", g)
+```
+
+### File name as title
+
+````md wrap
+```lua title="ball.lua"
+local ball = { x = 0, y = 0, vx = 6, vy = 10.4 }
+```
+````
+
+```lua title="ball.lua"
+local ball = { x = 0, y = 0, vx = 6, vy = 10.4 }
+```
+
+### Highlighted lines
+
+````md wrap
+```lua {2-3}
+function step(ball, dt)
+  ball.vy = ball.vy - g * dt
+  ball.y = ball.y + ball.vy * dt
+end
+```
+````
+
+```lua {2-3}
+function step(ball, dt)
+  ball.vy = ball.vy - g * dt
+  ball.y = ball.y + ball.vy * dt
+end
+```
+
+Use this to point at the lines the text is explaining. List several as `{1, 4-5}`.
+
+### Added and removed lines
+
+````md wrap
+```lua del={2} ins={4}
+function step(ball, dt)
+  ball.y = ball.y + ball.vy * dt
+  ball.vy = ball.vy - g * dt
+  ball.y = ball.y + ball.vy * dt
+end
+```
+````
+
+```lua del={2} ins={4}
+function step(ball, dt)
+  ball.y = ball.y + ball.vy * dt
+  ball.vy = ball.vy - g * dt
+  ball.y = ball.y + ball.vy * dt
+end
+```
+
+Use this to show how the code changes from one step of the tutorial to the next: here, from explicit Euler (move, then update the velocity) to semi-implicit Euler (update the velocity, then move).
+
+### Long lines
+
+````md wrap
+```lua wrap
+print(string.format("Landing distance: %.2f m simulated, %.2f m exact, error %.1f%%", simulated, exact, error))
+```
+````
+
+```lua wrap
+print(string.format("Landing distance: %.2f m simulated, %.2f m exact, error %.1f%%", simulated, exact, error))
+```
+
+Without `wrap`, long lines scroll sideways, which is awkward on phones. Copying still gives the original single line.
+
+### Inline code
+
+```md wrap
+LÖVE calls `love.update(dt)` once per frame, where `dt` is the time since the last frame.
+```
+
+LÖVE calls `love.update(dt)` once per frame, where `dt` is the time since the last frame.
+
+## 4. Math
+
+### Inline
+
+```md wrap
+Newton's second law, $F = ma$, links force and acceleration.
+```
+
+Newton's second law, $F = ma$, links force and acceleration.
+
+### On its own line
+
+```md wrap
+$$
+F = G \frac{m_1 m_2}{r^2}
+$$
+```
+
+$$
+F = G \frac{m_1 m_2}{r^2}
+$$
+
+### Several aligned lines
+
+```md wrap
+$$
+\begin{aligned}
+v &= v_0 + a t \\
+x &= x_0 + v_0 t + \tfrac{1}{2} a t^2
+\end{aligned}
+$$
+```
+
+$$
+\begin{aligned}
+v &= v_0 + a t \\
+x &= x_0 + v_0 t + \tfrac{1}{2} a t^2
+\end{aligned}
+$$
+
+`&` marks where the lines line up, and `\\` ends a line.
+
+### Vectors
+
+```md wrap
+$\vec{F}$, $\mathbf{r}$, $\hat{x}$, $\lvert \vec{v} \rvert$, $\vec{v} = (v_x, v_y)$, $\vec{a} \cdot \vec{b}$, $\vec{r} \times \vec{p}$
+```
+
+$\vec{F}$, $\mathbf{r}$, $\hat{x}$, $\lvert \vec{v} \rvert$, $\vec{v} = (v_x, v_y)$, $\vec{a} \cdot \vec{b}$, $\vec{r} \times \vec{p}$
+
+Pick one style for vectors, arrows or bold, and keep it across the tutorial.
+
+### Fractions
+
+```md wrap
+Average velocity is $\bar{v} = \frac{\Delta x}{\Delta t}$, and kinetic energy is $\tfrac{1}{2} m v^2$:
+
+$$
+a = \frac{F_\text{net}}{m}
+$$
+```
+
+Average velocity is $\bar{v} = \frac{\Delta x}{\Delta t}$, and kinetic energy is $\tfrac{1}{2} m v^2$:
+
+$$
+a = \frac{F_\text{net}}{m}
+$$
+
+`\tfrac` keeps a fraction small inside a sentence.
+
+### Matrices
+
+```md wrap
+$$
+R(\theta) =
+\begin{pmatrix}
+\cos\theta & -\sin\theta \\
+\sin\theta & \cos\theta
+\end{pmatrix}
+$$
+```
+
+$$
+R(\theta) =
+\begin{pmatrix}
+\cos\theta & -\sin\theta \\
+\sin\theta & \cos\theta
+\end{pmatrix}
+$$
+
+`&` separates columns and `\\` ends a row. Use `bmatrix` instead of `pmatrix` for square brackets.
+
+### Derivatives with dots
+
+```md wrap
+For a mass on a spring, $m \ddot{x} = -k x$, where $\dot{x} = \frac{dx}{dt}$ is the velocity and $\ddot{x} = \frac{d^2 x}{dt^2}$ the acceleration.
+```
+
+For a mass on a spring, $m \ddot{x} = -k x$, where $\dot{x} = \frac{dx}{dt}$ is the velocity and $\ddot{x} = \frac{d^2 x}{dt^2}$ the acceleration.
+
+## 5. Images
+
+Put image files in `src/assets/`. The `@assets/` path works from any page.
+
+### From src/assets, with alt text
+
+```md wrap
+![A block pushed along the ground: weight down, normal force up, push to the right, friction to the left](@assets/free-body-diagram.svg)
+```
+
+![A block pushed along the ground: weight down, normal force up, push to the right, friction to the left](@assets/free-body-diagram.svg)
+
+The alt text, in the square brackets, is what screen readers say instead of the image. Describe what the image shows. For diagrams, mid-tone colors stay readable in both the dark and light themes, as in this one.
+
+### With a caption
+
+```md wrap
+<figure>
+
+![A block pushed along the ground: weight down, normal force up, push to the right, friction to the left](@assets/free-body-diagram.svg)
+
+<figcaption>Forces acting on a block pushed to the right.</figcaption>
+</figure>
+```
+
+<figure>
+
+![A block pushed along the ground: weight down, normal force up, push to the right, friction to the left](@assets/free-body-diagram.svg)
+
+<figcaption>Forces acting on a block pushed to the right.</figcaption>
+</figure>
+
+Keep the blank lines around the image line.
+
+### At a smaller width
+
+```mdx wrap
+import { Image } from 'astro:assets';
+import freeBody from '@assets/free-body-diagram.svg';
+
+<Image src={freeBody} alt="A block pushed along the ground, with four force arrows" width={240} />
+```
+
+<Image src={freeBody} alt="A block pushed along the ground, with four force arrows" width={240} />
+
+`.mdx` only. The height follows from the width. Put the two `import` lines at the top of the page, after the frontmatter.
+
+## 6. Callouts
+
+```md wrap
+:::note
+Here, $g = 9.81$ m/s².
+:::
+
+:::tip
+Check the units on both sides of an equation: they must match.
+:::
+
+:::caution
+Lua's `math.sin` and `math.cos` take angles in radians, not degrees.
+:::
+
+:::danger
+A time step that is too large can make a simulation unstable.
+:::
+
+:::tip[Remember]
+Forces add as vectors, not as numbers.
+:::
+```
+
+:::note
+Here, $g = 9.81$ m/s².
+:::
+
+:::tip
+Check the units on both sides of an equation: they must match.
+:::
+
+:::caution
+Lua's `math.sin` and `math.cos` take angles in radians, not degrees.
+:::
+
+:::danger
+A time step that is too large can make a simulation unstable.
+:::
+
+:::tip[Remember]
+Forces add as vectors, not as numbers.
+:::
+
+Note for side information, tip for a helpful shortcut, caution for a common mistake, danger for something that breaks results. Put a custom title in square brackets.
+
+## 7. Starlight components
+
+`.mdx` only. Import the ones you use at the top of the page:
+
+```mdx wrap
+import { Steps, Tabs, TabItem, FileTree, LinkCard } from '@astrojs/starlight/components';
+```
+
+### Steps
+
+```mdx wrap
+<Steps>
+1. Create a folder with a file named `main.lua`.
+2. Paste the code from this section into `main.lua`.
+3. In that folder, run `love .` to start the program.
+</Steps>
+```
+
+<Steps>
+1. Create a folder with a file named `main.lua`.
+2. Paste the code from this section into `main.lua`.
+3. In that folder, run `love .` to start the program.
+</Steps>
+
+For instructions the reader follows in order.
+
+### Tabs
+
+````mdx wrap
+<Tabs>
+<TabItem label="Explicit Euler">
+
+```lua
+ball.y = ball.y + ball.vy * dt
+ball.vy = ball.vy - g * dt
+```
+
+</TabItem>
+<TabItem label="Semi-implicit Euler">
+
+```lua
+ball.vy = ball.vy - g * dt
+ball.y = ball.y + ball.vy * dt
+```
+
+</TabItem>
+</Tabs>
+````
+
+<Tabs>
+<TabItem label="Explicit Euler">
+
+```lua
+ball.y = ball.y + ball.vy * dt
+ball.vy = ball.vy - g * dt
+```
+
+</TabItem>
+<TabItem label="Semi-implicit Euler">
+
+```lua
+ball.vy = ball.vy - g * dt
+ball.y = ball.y + ball.vy * dt
+```
+
+</TabItem>
+</Tabs>
+
+For alternatives the reader compares, without making the page longer. Keep the blank lines around content inside a tab.
+
+### FileTree
+
+```mdx wrap
+<FileTree>
+- my-simulation/
+  - **main.lua** the program starts here
+  - physics/
+    - vector.lua
+    - body.lua
+</FileTree>
+```
+
+<FileTree>
+- my-simulation/
+  - **main.lua** the program starts here
+  - physics/
+    - vector.lua
+    - body.lua
+</FileTree>
+
+End a folder name with `/`. Bold highlights a file, and text after the name is a comment.
+
+### LinkCard
+
+```mdx wrap
+<LinkCard title="Particle Physics" description="Start of section I." href="/tutorials/physics/particle/" />
+```
+
+<LinkCard title="Particle Physics" description="Start of section I." href="/tutorials/physics/particle/" />
+
+For a "next" or "see also" link that should stand out from the text.
+
+### Collapsible section for exercise solutions
+
+```mdx wrap
+**Exercise.** A 2 kg block is pushed with 10 N, and friction pushes back with 4 N. What is its acceleration?
+
+<details>
+<summary>Solution</summary>
+
+The net force is $10 - 4 = 6$ N, so $a = F / m = 6 / 2 = 3$ m/s².
+
+</details>
+```
+
+**Exercise.** A 2 kg block is pushed with 10 N, and friction pushes back with 4 N. What is its acceleration?
+
+<details>
+<summary>Solution</summary>
+
+The net force is $10 - 4 = 6$ N, so $a = F / m = 6 / 2 = 3$ m/s².
+
+</details>
+
+No import needed. Keep the blank lines around the content inside.
+
+## 8. Widgets
+
+`.mdx` only. Each widget can appear several times on a page, and every copy works on its own.
+
+### VectorAddition
+
+The reader drags the tips of **a** and **b**. Shows **a + b**, the lengths and the dot product.
+
+```mdx wrap
+import VectorAddition from '@components/widgets/VectorAddition.astro';
+
+<VectorAddition />
+
+<VectorAddition a={[-2, 1]} b={[1, -2]} />
+```
+
+<VectorAddition />
+
+<VectorAddition a={[-2, 1]} b={[1, -2]} />
+
+| Option | Default  | What it does                                  |
+| ------ | -------- | --------------------------------------------- |
+| `a`    | `[3, 1]` | Starting tip of **a**, as `[x, y]`. Reset returns to it. |
+| `b`    | `[1, 2]` | Starting tip of **b**, as `[x, y]`. Reset returns to it. |
+
+Keep the starting values, and their sum, within −4.8 to 4.8 for x and −3.3 to 3.3 for y, so everything fits in the diagram.
+
+### TimeStep
+
+A ball launched at 12 m/s and 60°, simulated with semi-implicit Euler and drawn against the exact path. A slider sets the time step.
+
+```mdx wrap
+import TimeStep from '@components/widgets/TimeStep.astro';
+
+<TimeStep />
+
+<TimeStep step={0.3} />
+```
+
+<TimeStep />
+
+<TimeStep step={0.3} />
+
+| Option | Default | What it does                                                                  |
+| ------ | ------- | ----------------------------------------------------------------------------- |
+| `step` | `0.1`   | Starting time step in seconds, from 0.01 to 0.5. Reset returns to it. Values outside that range are ignored. |
+
+## 9. Before publishing
+
+- [ ] The title and description say what the page teaches.
+- [ ] The file name is final: it sets the page's address.
+- [ ] `sidebar.order` puts the page in the right place in its section.
+- [ ] Every image has alt text.
+- [ ] The Lua examples run, and every formula shows as math, not as raw `$...$`.
+- [ ] Checked in `npm run dev`: in the dark and light themes (menu at the top right), and at phone width (your browser's responsive or device mode).
+- [ ] All links open the right page or section.
+- [ ] `npm run build` finishes without errors.
+- [ ] The `draft: true` line is deleted.
+- [ ] Committed and pushed. The site updates about a minute later.

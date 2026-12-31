@@ -137,6 +137,8 @@ export abstract class CanvasWidget extends HTMLElement {
 	private playing = false;
 	private loopFrame = 0;
 	private drawFrame = 0;
+	private resizeFrame = 0;
+	private pixelRatio = 0;
 	private last = 0;
 	private accumulator = 0;
 
@@ -159,7 +161,12 @@ export abstract class CanvasWidget extends HTMLElement {
 		const signal = this.abort.signal;
 		this.theme = readTheme(this);
 
-		const resize = new ResizeObserver(() => this.resize());
+		// Resize on the next frame: resizing changes the widget's height, and doing that
+		// inside the observer callback makes browsers report a ResizeObserver loop.
+		const resize = new ResizeObserver(() => {
+			cancelAnimationFrame(this.resizeFrame);
+			this.resizeFrame = requestAnimationFrame(() => this.resize());
+		});
 		resize.observe(this);
 		const onScreen = new IntersectionObserver((entries) => {
 			this.visible = entries[entries.length - 1].isIntersecting;
@@ -196,7 +203,8 @@ export abstract class CanvasWidget extends HTMLElement {
 		this.observers = [];
 		cancelAnimationFrame(this.loopFrame);
 		cancelAnimationFrame(this.drawFrame);
-		this.loopFrame = this.drawFrame = 0;
+		cancelAnimationFrame(this.resizeFrame);
+		this.loopFrame = this.drawFrame = this.resizeFrame = 0;
 	}
 
 	private build(): void {
@@ -214,9 +222,11 @@ export abstract class CanvasWidget extends HTMLElement {
 
 	private resize(): void {
 		const width = this.canvas.clientWidth;
-		if (width === 0) return;
-		const height = Math.round(width * this.view.aspect);
 		const ratio = window.devicePixelRatio || 1;
+		// Height changes we caused ourselves also reach the observer; skip those.
+		if (width === 0 || (width === this.width && ratio === this.pixelRatio)) return;
+		this.pixelRatio = ratio;
+		const height = Math.round(width * this.view.aspect);
 		this.canvas.style.height = `${height}px`;
 		// Back the canvas with one pixel per device pixel, and draw in CSS pixels.
 		this.canvas.width = Math.round(width * ratio);

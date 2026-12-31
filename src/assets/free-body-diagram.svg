@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" font-family="system-ui, sans-serif" font-size="17">
+  <title>Free-body diagram of a block pushed along the ground</title>
+  <!-- Mid-tone colors so the diagram reads on both dark and light backgrounds. -->
+  <!-- Ground -->
+  <line x1="40" y1="220" x2="440" y2="220" stroke="#8b93a1" stroke-width="2"/>
+  <g stroke="#8b93a1" stroke-width="1.5">
+    <line x1="60" y1="220" x2="48" y2="234"/>
+    <line x1="100" y1="220" x2="88" y2="234"/>
+    <line x1="140" y1="220" x2="128" y2="234"/>
+    <line x1="180" y1="220" x2="168" y2="234"/>
+    <line x1="220" y1="220" x2="208" y2="234"/>
+    <line x1="260" y1="220" x2="248" y2="234"/>
+    <line x1="300" y1="220" x2="288" y2="234"/>
+    <line x1="340" y1="220" x2="328" y2="234"/>
+    <line x1="380" y1="220" x2="368" y2="234"/>
+    <line x1="420" y1="220" x2="408" y2="234"/>
+  </g>
+  <!-- Block -->
+  <rect x="190" y="140" width="100" height="80" rx="4" fill="none" stroke="#8b93a1" stroke-width="2.5"/>
+  <text x="240" y="186" text-anchor="middle" fill="#8b93a1">m</text>
+
+  <!-- Normal force, up -->
+  <line x1="240" y1="140" x2="240" y2="62" stroke="#3d8bfd" stroke-width="4"/>
+  <polygon points="240,44 230,64 250,64" fill="#3d8bfd"/>
+  <text x="252" y="58" fill="#3d8bfd" font-style="italic">N</text>
+
+  <!-- Weight, down -->
+  <line x1="240" y1="180" x2="240" y2="268" stroke="#e5534b" stroke-width="4"/>
+  <polygon points="240,286 230,266 250,266" fill="#e5534b"/>
+  <text x="252" y="280" fill="#e5534b" font-style="italic">mg</text>
+
+  <!-- Applied force, right -->
+  <line x1="290" y1="180" x2="392" y2="180" stroke="#e8912d" stroke-width="4"/>
+  <polygon points="410,180 390,170 390,190" fill="#e8912d"/>
+  <text x="380" y="164" fill="#e8912d" font-style="italic">F</text>
+
+  <!-- Friction, left -->
+  <line x1="190" y1="210" x2="122" y2="210" stroke="#2da44e" stroke-width="4"/>
+  <polygon points="104,210 124,200 124,220" fill="#2da44e"/>
+  <text x="104" y="194" fill="#2da44e" font-style="italic">f</text>
+</svg>
