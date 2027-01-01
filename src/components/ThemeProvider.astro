@@ -1,0 +1,20 @@
+---
+// Copy of Starlight's default ThemeProvider with one change: when a visitor has
+// never chosen a theme, store "dark" as their choice so dark mode is the default.
+// The theme menu still lets them switch to Light or Auto, and that choice is kept.
+---
+
+{/* This is intentionally inlined to avoid FOUC. */}
+<script is:inline>
+	(() => {
+		const hasStorage = typeof localStorage !== 'undefined';
+		if (hasStorage && localStorage.getItem('starlight-theme') === null) {
+			localStorage.setItem('starlight-theme', 'dark');
+		}
+		const storedTheme = hasStorage && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+	})();
+</script>
