@@ -15,7 +15,7 @@ export interface Vec {
 	y: number;
 }
 
-/** The region of world coordinates a widget shows. y points up. */
+/** The region of world coordinates a widget shows. y points down, as in LÖVE and FermionPhysics. */
 export interface World {
 	xMin: number;
 	xMax: number;
@@ -62,7 +62,7 @@ export interface DragHandlers {
 
 const reducedMotionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 
-/** Maps world coordinates (y up) to canvas pixels (y down), with the same scale on both axes. */
+/** Maps world coordinates to canvas pixels, with the same scale on both axes. Both have y pointing down. */
 export class View {
 	scale = 1;
 	private ox = 0;
@@ -81,15 +81,15 @@ export class View {
 		const spanY = w.yMax - w.yMin;
 		this.scale = Math.min(width / spanX, height / spanY);
 		this.ox = (width - spanX * this.scale) / 2 - w.xMin * this.scale;
-		this.oy = (height + spanY * this.scale) / 2 + w.yMin * this.scale;
+		this.oy = (height - spanY * this.scale) / 2 - w.yMin * this.scale;
 	}
 
 	toScreen(p: Vec): Vec {
-		return { x: this.ox + p.x * this.scale, y: this.oy - p.y * this.scale };
+		return { x: this.ox + p.x * this.scale, y: this.oy + p.y * this.scale };
 	}
 
 	toWorld(p: Vec): Vec {
-		return { x: (p.x - this.ox) / this.scale, y: (this.oy - p.y) / this.scale };
+		return { x: (p.x - this.ox) / this.scale, y: (p.y - this.oy) / this.scale };
 	}
 }
 
@@ -422,5 +422,20 @@ export abstract class CanvasWidget extends HTMLElement {
 		if (w.xMin <= 0 && w.xMax >= 0) line({ x: 0, y: w.yMin }, { x: 0, y: w.yMax });
 		if (w.yMin <= 0 && w.yMax >= 0) line({ x: w.xMin, y: 0 }, { x: w.xMax, y: 0 });
 		ctx.stroke();
+	}
+
+	/** Labels "x" and "y" at the positive ends of the axes, so readers can see that y points down. */
+	protected drawAxisLabels(): void {
+		const { ctx, view, theme } = this;
+		const w = view.world;
+		const xEnd = view.toScreen({ x: w.xMax, y: 0 });
+		const yEnd = view.toScreen({ x: 0, y: w.yMax });
+		ctx.fillStyle = theme.muted;
+		ctx.font = `italic 600 14px ${theme.font}`;
+		ctx.textBaseline = 'middle';
+		ctx.textAlign = 'right';
+		ctx.fillText('x', xEnd.x - 6, xEnd.y - 11);
+		ctx.textAlign = 'left';
+		ctx.fillText('y', yEnd.x + 8, yEnd.y - 10);
 	}
 }

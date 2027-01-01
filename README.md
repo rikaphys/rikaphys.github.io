@@ -47,7 +47,7 @@ Each widget is a custom HTML element, so every copy on a page keeps its own stat
    import { CanvasWidget, View } from './base';
 
    export class MyWidget extends CanvasWidget {
-   	// The world region to show, y pointing up. The canvas keeps this aspect ratio.
+   	// The world region to show, y pointing down (as in LÖVE). The canvas keeps this aspect ratio.
    	protected readonly view = new View({ xMin: -5, xMax: 5, yMin: -3, yMax: 3 });
 
    	private speed = 1;
@@ -78,7 +78,7 @@ Each widget is a custom HTML element, so every copy on a page keeps its own stat
    	protected draw(): void {
    		const { ctx, theme, view } = this;
    		ctx.clearRect(0, 0, this.width, this.height);
-   		this.drawGrid();
+   		this.drawGrid(); // Add this.drawAxisLabels() to label the x and y axes.
    		const p = view.toScreen({ x: this.speed, y: 0 });
    		ctx.fillStyle = theme.orange;
    		ctx.beginPath();

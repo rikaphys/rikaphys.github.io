@@ -3,21 +3,22 @@ import { CanvasWidget, View, type Vec } from './base';
 const G = 9.81; // m/s²
 const SPEED = 12; // launch speed, m/s
 const ANGLE = 60; // launch angle, degrees
+// y points down, as in LÖVE: gravity is +G, and the launch goes toward negative y.
 const V0 = {
 	x: SPEED * Math.cos((ANGLE * Math.PI) / 180),
-	y: SPEED * Math.sin((ANGLE * Math.PI) / 180),
+	y: -SPEED * Math.sin((ANGLE * Math.PI) / 180),
 };
-const FLIGHT_TIME = (2 * V0.y) / G;
+const FLIGHT_TIME = (-2 * V0.y) / G;
 const RANGE = V0.x * FLIGHT_TIME;
 /** Seconds the landed ball stays in place before the next launch. */
 const HOLD = 1;
 
 /** Exact position at time t. */
-const exact = (t: number): Vec => ({ x: V0.x * t, y: V0.y * t - (G * t * t) / 2 });
+const exact = (t: number): Vec => ({ x: V0.x * t, y: V0.y * t + (G * t * t) / 2 });
 
 /**
  * Simulate the launch with semi-implicit Euler until the ball reaches the
- * ground. Each step updates the velocity first, then moves the ball with the
+ * ground (y = 0; the air is at negative y). Each step updates the velocity first, then moves the ball with the
  * new velocity. Returns the position after every step; the last one is where
  * the path crosses the ground.
  */
@@ -28,15 +29,15 @@ function simulate(dt: number): Vec[] {
 	let vy = V0.y;
 	const points: Vec[] = [{ x, y }];
 	do {
-		vy -= G * dt;
+		vy += G * dt;
 		x += vx * dt;
 		y += vy * dt;
 		points.push({ x, y });
-	} while (y > 0);
-	// Replace the point below ground with the crossing point.
+	} while (y < 0);
+	// Replace the point below ground (positive y) with the crossing point.
 	const p = points[points.length - 2];
 	const q = points[points.length - 1];
-	points[points.length - 1] = { x: p.x + ((q.x - p.x) * p.y) / (p.y - q.y), y: 0 };
+	points[points.length - 1] = { x: p.x + ((q.x - p.x) * -p.y) / (q.y - p.y), y: 0 };
 	return points;
 }
 
@@ -49,7 +50,7 @@ const fmt = (value: number, digits: number) => value.toFixed(digits).replace('-'
  * Attribute: data-step, the starting time step in seconds.
  */
 export class TimeStep extends CanvasWidget {
-	protected readonly view = new View({ xMin: -0.6, xMax: 14, yMin: -0.6, yMax: 6.8 });
+	protected readonly view = new View({ xMin: -0.6, xMax: 14, yMin: -6.8, yMax: 0.6 });
 
 	private initialStep = 0.1;
 	private path: Vec[] = [];

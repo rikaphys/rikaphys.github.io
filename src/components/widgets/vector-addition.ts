@@ -20,6 +20,8 @@ const length = (v: Vec) => Math.hypot(v.x, v.y);
  * Two vectors a and b from the origin, with their sum drawn as the diagonal of
  * the parallelogram. Drag the tips of a and b.
  *
+ * y points down, as in LÖVE.
+ *
  * Attributes: data-a and data-b, the starting tips as "x,y".
  */
 export class VectorAddition extends CanvasWidget {
@@ -37,7 +39,7 @@ export class VectorAddition extends CanvasWidget {
 		};
 		this.canvas.setAttribute(
 			'aria-label',
-			'Vectors a and b drawn from the origin, with their sum a + b as the diagonal of a parallelogram. Drag the tips of a and b to change them.',
+			'Vectors a and b drawn from the origin, with y pointing down, and their sum a + b as the diagonal of a parallelogram. Drag the tips of a and b to change them.',
 		);
 
 		const item = (color: string, name: string) => {
@@ -119,6 +121,7 @@ export class VectorAddition extends CanvasWidget {
 		const sum = { x: a.x + b.x, y: a.y + b.y };
 		ctx.clearRect(0, 0, this.width, this.height);
 		this.drawGrid();
+		this.drawAxisLabels();
 
 		// Parallelogram: b moved to the tip of a, and a moved to the tip of b.
 		ctx.setLineDash([5, 5]);

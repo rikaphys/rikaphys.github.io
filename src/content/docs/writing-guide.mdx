@@ -654,7 +654,7 @@ A list of numbers is written with square brackets inside the curly ones: `a={[2,
 
 ### VectorAddition
 
-The reader drags the tips of **a** and **b**. The widget draws **a + b** and shows the lengths and the dot product.
+The reader drags the tips of **a** and **b**. The widget draws **a + b** and shows the lengths and the dot product. As in LÖVE, y points down: a positive y goes below the x axis.
 
 ```mdx wrap
 <VectorAddition />
@@ -679,7 +679,7 @@ Keep x between −4.8 and 4.8 and y between −3.3 and 3.3, for **a**, **b** and
 
 ### TimeStep
 
-A ball launched at 12 m/s and 60°. The widget draws the path simulated with semi-implicit Euler next to the exact path. The reader sets the time step with a slider.
+A ball launched at 12 m/s and 60°. The widget draws the path simulated with semi-implicit Euler next to the exact path. y points down, so gravity is +9.81 m/s². The reader sets the time step with a slider.
 
 ```mdx wrap
 <TimeStep />
