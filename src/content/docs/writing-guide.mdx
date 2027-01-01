@@ -587,50 +587,117 @@ No import needed. Keep the blank lines around the content inside.
 
 ## 8. Widgets
 
-`.mdx` only. Each widget can appear several times on a page, and every copy works on its own.
+Widgets are small interactive diagrams the reader can drag and adjust. The same three steps add any widget to a page.
+
+### How to add a widget
+
+<Steps>
+
+1. **Use an `.mdx` file.** Widgets don't work in `.md` files. If your page ends in `.md`, rename it to `.mdx`. Nothing else in the file has to change.
+
+2. **Import the widget once, right after the frontmatter.** The import line goes below the closing `---` and above your text. One import per widget is enough, however many times you use it.
+
+   ```mdx wrap
+   ---
+   title: Vector Basics
+   ---
+
+   import VectorAddition from '@components/widgets/VectorAddition.astro';
+
+   Your text starts here.
+   ```
+
+3. **Write the widget's tag where it should appear.** Leave a blank line above and below it.
+
+   ```mdx wrap
+   Two vectors add tip to tail. Try dragging them:
+
+   <VectorAddition />
+
+   Swapping a and b gives the same sum.
+   ```
+
+</Steps>
+
+### A complete page
+
+Copy this into a new `.mdx` file to see both widgets working.
+
+```mdx wrap
+---
+title: Widget example
+description: A page with both widgets.
+draft: true
+---
+
+import VectorAddition from '@components/widgets/VectorAddition.astro';
+import TimeStep from '@components/widgets/TimeStep.astro';
+
+## Adding vectors
+
+Drag the tips of a and b:
+
+<VectorAddition />
+
+## Time steps
+
+Move the slider and watch the simulated path drift away from the exact one:
+
+<TimeStep />
+```
+
+### Choosing the starting values
+
+Options go inside the tag, as `name={value}`. Leave them out to keep the defaults. The Reset button always goes back to the starting values you gave.
+
+A list of numbers is written with square brackets inside the curly ones: `a={[2, 0]}` means the arrow **a** starts at x = 2, y = 0. A single number needs only the curly brackets: `step={0.3}`.
 
 ### VectorAddition
 
-The reader drags the tips of **a** and **b**. Shows **a + b**, the lengths and the dot product.
+The reader drags the tips of **a** and **b**. The widget draws **a + b** and shows the lengths and the dot product.
 
 ```mdx wrap
-import VectorAddition from '@components/widgets/VectorAddition.astro';
-
 <VectorAddition />
-
-<VectorAddition a={[-2, 1]} b={[1, -2]} />
 ```
 
 <VectorAddition />
 
+With starting values:
+
+```mdx wrap
+<VectorAddition a={[-2, 1]} b={[1, -2]} />
+```
+
 <VectorAddition a={[-2, 1]} b={[1, -2]} />
 
-| Option | Default  | What it does                                  |
-| ------ | -------- | --------------------------------------------- |
-| `a`    | `[3, 1]` | Starting tip of **a**, as `[x, y]`. Reset returns to it. |
-| `b`    | `[1, 2]` | Starting tip of **b**, as `[x, y]`. Reset returns to it. |
+| Option | Default  | What it does                                             |
+| ------ | -------- | -------------------------------------------------------- |
+| `a`    | `[3, 1]` | Where the tip of **a** starts, as `[x, y]`.              |
+| `b`    | `[1, 2]` | Where the tip of **b** starts, as `[x, y]`.              |
 
-Keep the starting values, and their sum, within −4.8 to 4.8 for x and −3.3 to 3.3 for y, so everything fits in the diagram.
+Keep x between −4.8 and 4.8 and y between −3.3 and 3.3, for **a**, **b** and their sum, so everything fits in the diagram.
 
 ### TimeStep
 
-A ball launched at 12 m/s and 60°, simulated with semi-implicit Euler and drawn against the exact path. A slider sets the time step.
+A ball launched at 12 m/s and 60°. The widget draws the path simulated with semi-implicit Euler next to the exact path. The reader sets the time step with a slider.
 
 ```mdx wrap
-import TimeStep from '@components/widgets/TimeStep.astro';
-
 <TimeStep />
-
-<TimeStep step={0.3} />
 ```
 
 <TimeStep />
 
+With a starting time step:
+
+```mdx wrap
+<TimeStep step={0.3} />
+```
+
 <TimeStep step={0.3} />
 
-| Option | Default | What it does                                                                  |
-| ------ | ------- | ----------------------------------------------------------------------------- |
-| `step` | `0.1`   | Starting time step in seconds, from 0.01 to 0.5. Reset returns to it. Values outside that range are ignored. |
+| Option | Default | What it does                                                          |
+| ------ | ------- | --------------------------------------------------------------------- |
+| `step` | `0.1`   | The starting time step in seconds, from 0.01 to 0.5. Values outside that range are ignored. |
 
 ## 9. Before publishing
 
