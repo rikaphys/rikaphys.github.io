@@ -22,7 +22,6 @@ Source of [rikaphys.github.io](https://rikaphys.github.io), built with [Astro St
 - `src/content/docs/`: the pages. The file path is the web address.
 - `astro.config.mjs`: site title, sidebar, Markdown plugins (KaTeX math).
 - `tsconfig.json`: the import aliases `@components/` (for `src/components/`) and `@assets/` (for `src/assets/`), so the same import line works from any page.
-- `src/components/ThemeProvider.astro`: makes dark mode the default.
 - `src/styles/katex.css`: lets KaTeX's drawn symbols (vector arrows, square roots) show inside Starlight pages.
 - `src/components/widgets/`: interactive widgets for tutorial pages.
 

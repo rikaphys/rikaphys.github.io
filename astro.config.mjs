@@ -22,10 +22,6 @@ export default defineConfig({
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/rikaphys' }],
 			// KaTeX styles for rendered formulas, plus a fix so its drawn symbols show.
 			customCss: ['katex/dist/katex.min.css', './src/styles/katex.css'],
-			components: {
-				// Same as Starlight's default, but first-time visitors get dark mode.
-				ThemeProvider: './src/components/ThemeProvider.astro',
-			},
 			sidebar: [
 				{ label: 'Projects', slug: 'projects' },
 				{
