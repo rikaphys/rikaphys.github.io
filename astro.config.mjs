@@ -34,26 +34,26 @@ export default defineConfig({
 					items: [
 						{ label: 'All tutorials', slug: 'tutorials' },
 						{
-							label: 'Physics',
+							label: 'Physics Engines',
 							items: [
 								{ label: 'Overview', slug: 'tutorials/physics' },
 								{
-									label: 'I. Particle Physics',
+									label: 'I. Particle Engine',
 									collapsed: true,
 									items: [{ autogenerate: { directory: 'tutorials/physics/particle' } }],
 								},
 								{
-									label: 'II. Fermion Physics',
+									label: 'II. Fermion Engine',
 									collapsed: true,
 									items: [{ autogenerate: { directory: 'tutorials/physics/fermion' } }],
 								},
 								{
-									label: 'III. Boson Physics',
+									label: 'III. Boson Engine',
 									collapsed: true,
 									items: [{ autogenerate: { directory: 'tutorials/physics/boson' } }],
 								},
 								{
-									label: 'IV. Advanced Physics',
+									label: 'IV. Advanced Topics',
 									collapsed: true,
 									items: [{ autogenerate: { directory: 'tutorials/physics/advanced' } }],
 								},
