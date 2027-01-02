@@ -17,6 +17,7 @@ import VectorAddition from '@components/widgets/VectorAddition.astro';
 import TimeStep from '@components/widgets/TimeStep.astro';
 import VectorSteps from '@components/widgets/VectorSteps.astro';
 import VectorOperations from '@components/widgets/VectorOperations.astro';
+import VectorDot from '@components/widgets/VectorDot.astro';
 import freeBody from '@assets/free-body-diagram.svg';
 
 Everything you can use on a tutorial page. Each box holds code to copy, and the result appears right below it. The import paths work from any page.
@@ -762,6 +763,34 @@ Starting on another operation, with other values:
 | `s`    | `2`      | The starting scalar for Mul and Div, from −2 to 2.                    |
 
 Keep x between −3 and 3 and y between −2 and 2; values outside are moved to the edge.
+
+### VectorDot
+
+The dot product of two draggable vectors, with the angle between them and the shadow of one along the other. The reader can switch the tips between snapping to the square grid (Cartesian) and to lengths and directions (Polar).
+
+```mdx wrap
+import VectorDot from '@components/widgets/VectorDot.astro';
+
+<VectorDot />
+```
+
+<VectorDot />
+
+With starting values:
+
+```mdx wrap
+<VectorDot v={[3, 0]} u={[0, 2]} mode="polar" />
+```
+
+<VectorDot v={[3, 0]} u={[0, 2]} mode="polar" />
+
+| Option | Default  | What it does                                                          |
+| ------ | -------- | --------------------------------------------------------------------- |
+| `v`    | `[2, 0]` | Where the tip of **v** starts, as `[x, y]`.                           |
+| `u`    | `[1, 2]` | Where the tip of **u** starts, as `[x, y]`.                           |
+| `mode` | `"cartesian"` | What the tips snap to at the start: `"cartesian"` or `"polar"`. Note the quotes. |
+
+Keep x between −4.5 and 4.5 and y between −3 and 3; values outside are moved to the edge. In Polar, the starting values snap to the nearest length (up to 3) and direction.
 
 ## 9. Before publishing
 

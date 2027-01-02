@@ -1,0 +1,32 @@
+---
+/**
+ * The dot product of two draggable vectors v and u, with the angle between
+ * them and the overlap (the shadow of u along v).
+ *
+ * Usage in an .mdx page:
+ *   <VectorDot />
+ *   <VectorDot v={[3, 0]} u={[0, 2]} mode="polar" />
+ */
+import './widgets.css';
+
+interface Props {
+	/** Starting tip of v, as [x, y]. y points down. */
+	v?: [number, number];
+	/** Starting tip of u, as [x, y]. */
+	u?: [number, number];
+	/** What the tips snap to at the start: the square grid, or lengths and directions. */
+	mode?: 'cartesian' | 'polar';
+}
+
+const { v = [2, 0], u = [1, 2], mode = 'cartesian' } = Astro.props;
+---
+
+<vector-dot class="widget not-content" data-v={v.join(',')} data-u={u.join(',')} data-mode={mode}>
+	<noscript>This interactive diagram needs JavaScript.</noscript>
+</vector-dot>
+
+<script>
+	import { VectorDot } from './vector-dot';
+
+	if (!customElements.get('vector-dot')) customElements.define('vector-dot', VectorDot);
+</script>
