@@ -4,7 +4,7 @@
   "exclude": ["dist"],
   "compilerOptions": {
     // Short import paths that work from any page, e.g.
-    // import VectorAddition from '@components/widgets/VectorAddition.astro';
+    // import VectorSteps from '@components/widgets/VectorSteps.astro';
     "paths": {
       "@components/*": ["./src/components/*"],
       "@assets/*": ["./src/assets/*"]

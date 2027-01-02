@@ -51,6 +51,8 @@ const factor = (value: number) => (value < 0 ? `(${num(value)})` : num(value));
  * formula comes first. Polar: tips snap to lengths and directions, and the
  * geometric formula comes first.
  *
+ * The Distance button shows the distance between the tips, ‖v − u‖.
+ *
  * Attributes: data-v and data-u, the starting tips as "x,y"; data-mode,
  * cartesian or polar.
  */
@@ -64,8 +66,11 @@ export class VectorDot extends CanvasWidget {
 	/** The same vectors as lengths and directions; kept only in Polar mode. */
 	private pv: Polar = { r: 0, a: 0 };
 	private pu: Polar = { r: 0, a: 0 };
+	/** Whether the distance between the tips is shown. */
+	private distance = false;
+	private distanceButton!: HTMLButtonElement;
 	private setMode!: (index: number) => void;
-	private values!: Record<'v' | 'u' | 'angle' | 'first' | 'second' | 'note', HTMLElement>;
+	private values!: Record<'v' | 'u' | 'angle' | 'first' | 'second' | 'distance' | 'note', HTMLElement>;
 
 	protected setup(): void {
 		const mode = MODES.findIndex((m) => m.toLowerCase() === this.dataset.mode?.toLowerCase());
@@ -90,10 +95,11 @@ export class VectorDot extends CanvasWidget {
 			angle: item('text'),
 			first: item('text'),
 			second: item('text'),
+			distance: item('accent'),
 			note: item('green'),
 		};
-		// Each formula on its own line, so the two results line up.
-		for (const key of ['first', 'second', 'note'] as const) this.values[key].style.flexBasis = '100%';
+		// Each formula on its own line, so the results line up.
+		for (const key of ['first', 'second', 'distance', 'note'] as const) this.values[key].style.flexBasis = '100%';
 
 		const choice = this.addChoices({
 			label: 'Snap to',
@@ -106,6 +112,8 @@ export class VectorDot extends CanvasWidget {
 			},
 		});
 		this.setMode = (index) => choice.set(index);
+		// A toggle: pressed while the distance between the tips is shown.
+		this.distanceButton = this.addButton('Distance', () => this.showDistance(!this.distance));
 		this.addButton('Reset', () => this.reset());
 
 		this.enableDrag({
@@ -134,7 +142,15 @@ export class VectorDot extends CanvasWidget {
 	private reset(): void {
 		this.v = { ...this.start.v };
 		this.u = { ...this.start.u };
+		this.distance = false;
+		this.distanceButton.setAttribute('aria-pressed', 'false');
 		this.setMode(this.start.mode);
+	}
+
+	private showDistance(shown: boolean): void {
+		this.distance = shown;
+		this.distanceButton.setAttribute('aria-pressed', String(shown));
+		this.changed();
 	}
 
 	/** Set both tips, snapped to the current mode's grid. */
@@ -237,6 +253,27 @@ export class VectorDot extends CanvasWidget {
 			);
 			set(this.values.second, 'x a + y b', ` = ${products}`);
 		}
+		// The distance between the tips: from the components in Cartesian mode; in Polar mode from
+		// the lengths and the dot product, since ‖v − u‖² = (v − u) · (v − u) = ‖v‖² + ‖u‖² − 2 v · u.
+		const d = { x: v.x - u.x, y: v.y - u.y };
+		const squared = (value: number) => `${factor(value)}²`;
+		if (this.mode === 'Cartesian') {
+			const inside = dot(d, d);
+			set(
+				this.values.distance,
+				'‖v − u‖',
+				` = √((x − a)² + (y − b)²) = √(${squared(d.x)} + ${squared(d.y)}) = √${num(inside)} = ${num(Math.sqrt(inside))}`,
+				this.distance,
+			);
+		} else {
+			const inside = Math.max(0, pv.r * pv.r + pu.r * pu.r - 2 * this.product());
+			set(
+				this.values.distance,
+				'‖v − u‖',
+				` = √(‖v‖² + ‖u‖² − 2 v · u) = √(${squared(pv.r)} + ${squared(pu.r)} − 2 × ${factor(this.product())}) = √${num(inside)} = ${num(Math.sqrt(inside))}`,
+				this.distance,
+			);
+		}
 		const note = this.note();
 		set(this.values.note, '', note, note !== '');
 		this.canvas.setAttribute(
@@ -278,6 +315,20 @@ export class VectorDot extends CanvasWidget {
 
 		pen.arrow(ORIGIN, v, theme.orange, 2.5);
 		pen.arrow(ORIGIN, u, theme.blue, 2.5);
+		if (this.distance) {
+			// The distance between the two tips, as points: the length of v − u.
+			pen.line(u, v, theme.accent, 3);
+			pen.dot(u, theme.accent, 4);
+			pen.dot(v, theme.accent, 4);
+			// Label it where the line is furthest from the origin, clear of the θ arc.
+			const at = [0.3, 0.5, 0.7].reduce((best, t) =>
+				length({ x: u.x + (v.x - u.x) * t, y: u.y + (v.y - u.y) * t }) >
+				length({ x: u.x + (v.x - u.x) * best, y: u.y + (v.y - u.y) * best })
+					? t
+					: best,
+			);
+			pen.label('‖v − u‖', u, v, theme.accent, [ORIGIN], 1, at);
+		}
 		pen.handle(v, theme.orange);
 		pen.handle(u, theme.blue);
 		pen.label('v', ORIGIN, v, theme.orange, [mirror], 1, 0.75);

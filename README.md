@@ -13,7 +13,7 @@ Source of [rikaphys.github.io](https://rikaphys.github.io), built with [Astro St
 
 ## Writing pages
 
-**The [writing guide](https://rikaphys.github.io/writing-guide/)** ([source](src/content/docs/writing-guide.mdx)) shows everything you can use on a tutorial page, ready to copy: starting a new page, text, Lua code, math, images, callouts, Starlight components and widgets, plus a checklist before publishing. It isn't in the sidebar, the site search or search engines. Locally, it's at http://localhost:4321/writing-guide/ while `npm run dev` runs.
+**The [writing guide](src/content/docs/writing-guide.mdx)** shows everything you can use on a tutorial page, ready to copy: starting a new page, text, Lua code, math, images, callouts, Starlight components and widgets, plus a checklist before publishing. It's a draft, so it isn't published: open it at http://localhost:4321/writing-guide/ while `npm run dev` runs.
 
 **Every new widget or component must also be added to the writing guide**, with its import line, its options and an example.
 
@@ -35,7 +35,7 @@ Widgets are small canvas diagrams written in plain TypeScript, with no UI framew
 
 - `base.ts`: the shared base class `CanvasWidget`. It sizes the canvas to the page width (sharp on any screen), follows the dark and light themes, and provides sliders, buttons, a row of buttons where one is selected (`addChoices`), draggable points, a grid and an animation loop with a fixed time step. The loop pauses when the widget is off screen and doesn't run when the reader has asked for reduced motion.
 - `widgets.css`: shared styles.
-- `vector-addition.ts` + `VectorAddition.astro`, `time-step.ts` + `TimeStep.astro`, `vector-steps.ts` + `VectorSteps.astro`, `vector-operations.ts` + `VectorOperations.astro`, `vector-dot.ts` + `VectorDot.astro`: one pair per widget. The `.ts` file holds the logic; the `.astro` file is what pages import.
+- `time-step.ts` + `TimeStep.astro`, `vector-steps.ts` + `VectorSteps.astro`, `vector-operations.ts` + `VectorOperations.astro`, `vector-dot.ts` + `VectorDot.astro`: one pair per widget. The `.ts` file holds the logic; the `.astro` file is what pages import.
 - `vector-draw.ts`: arrows, labels, drag handles and vector math shared by VectorSteps, VectorOperations and VectorDot.
 
 Each widget is a custom HTML element, so every copy on a page keeps its own state.
