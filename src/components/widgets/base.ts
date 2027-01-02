@@ -53,6 +53,22 @@ export interface Slider {
 	set(value: number): void;
 }
 
+export interface ChoiceOptions {
+	/** Names the group for screen readers. */
+	label: string;
+	/** Text of each button. */
+	choices: string[];
+	/** Index of the button selected at the start. */
+	value: number;
+	/** Called when the reader picks a button and when `set` is called. */
+	onChange: (index: number) => void;
+}
+
+export interface Choice {
+	readonly value: number;
+	set(index: number): void;
+}
+
 export interface DragHandlers {
 	/** Index of the point under `p` (canvas pixels) within `radius` pixels, or -1. */
 	hit(p: Vec, radius: number): number;
@@ -344,6 +360,38 @@ export abstract class CanvasWidget extends HTMLElement {
 		button.addEventListener('click', onClick);
 		this.controls.append(button);
 		return button;
+	}
+
+	/** A row of buttons where exactly one is selected, like tabs. */
+	protected addChoices(options: ChoiceOptions): Choice {
+		const group = document.createElement('div');
+		group.className = 'widget-choices';
+		group.setAttribute('role', 'group');
+		group.setAttribute('aria-label', options.label);
+		let value = options.value;
+		const buttons = options.choices.map((text, i) => {
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.className = 'widget-button';
+			button.textContent = text;
+			button.addEventListener('click', () => choice.set(i));
+			group.append(button);
+			return button;
+		});
+		const show = () => buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === value)));
+		const choice: Choice = {
+			get value() {
+				return value;
+			},
+			set(index: number) {
+				value = index;
+				show();
+				options.onChange(index);
+			},
+		};
+		show();
+		this.controls.append(group);
+		return choice;
 	}
 
 	/** Let the reader drag points with a mouse, pen or finger. */

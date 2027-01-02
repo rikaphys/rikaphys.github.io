@@ -33,9 +33,10 @@ Widgets are small canvas diagrams written in plain TypeScript, with no UI framew
 
 ### How the folder is organized
 
-- `base.ts`: the shared base class `CanvasWidget`. It sizes the canvas to the page width (sharp on any screen), follows the dark and light themes, and provides sliders, a reset button, draggable points, a grid and an animation loop with a fixed time step. The loop pauses when the widget is off screen and doesn't run when the reader has asked for reduced motion.
+- `base.ts`: the shared base class `CanvasWidget`. It sizes the canvas to the page width (sharp on any screen), follows the dark and light themes, and provides sliders, buttons, a row of buttons where one is selected (`addChoices`), draggable points, a grid and an animation loop with a fixed time step. The loop pauses when the widget is off screen and doesn't run when the reader has asked for reduced motion.
 - `widgets.css`: shared styles.
-- `vector-addition.ts` + `VectorAddition.astro`, `time-step.ts` + `TimeStep.astro`: one pair per widget. The `.ts` file holds the logic; the `.astro` file is what pages import.
+- `vector-addition.ts` + `VectorAddition.astro`, `time-step.ts` + `TimeStep.astro`, `vector-steps.ts` + `VectorSteps.astro`, `vector-operations.ts` + `VectorOperations.astro`: one pair per widget. The `.ts` file holds the logic; the `.astro` file is what pages import.
+- `vector-draw.ts`: arrows, labels, drag handles and vector math shared by VectorSteps and VectorOperations.
 
 Each widget is a custom HTML element, so every copy on a page keeps its own state.
 

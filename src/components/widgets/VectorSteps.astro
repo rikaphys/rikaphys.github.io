@@ -1,0 +1,30 @@
+---
+/**
+ * A particle displaced by v, then by u, one step at a time, ending with the
+ * total displacement w = v + u.
+ *
+ * Usage in an .mdx page:
+ *   <VectorSteps />
+ *   <VectorSteps v={[2, 0]} u={[1, 2]} />
+ */
+import './widgets.css';
+
+interface Props {
+	/** First displacement, as [x, y]. y points down. */
+	v?: [number, number];
+	/** Second displacement, as [x, y]. */
+	u?: [number, number];
+}
+
+const { v = [2, 0], u = [1, 2] } = Astro.props;
+---
+
+<vector-steps class="widget not-content" data-v={v.join(',')} data-u={u.join(',')}>
+	<noscript>This interactive diagram needs JavaScript.</noscript>
+</vector-steps>
+
+<script>
+	import { VectorSteps } from './vector-steps';
+
+	if (!customElements.get('vector-steps')) customElements.define('vector-steps', VectorSteps);
+</script>

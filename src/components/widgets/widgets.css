@@ -61,6 +61,24 @@
 	border-color: var(--sl-color-text-accent);
 }
 
+/* The browser's own [hidden] rule loses to the display values above; restore it. */
+.widget-controls [hidden] {
+	display: none;
+}
+
+.widget-choices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+/* The selected button, filled like Starlight's primary buttons. */
+.widget-button[aria-pressed='true'] {
+	border-color: var(--sl-color-text-accent);
+	background: var(--sl-color-text-accent);
+	color: var(--sl-color-black);
+}
+
 .widget-readout {
 	display: flex;
 	flex-wrap: wrap;

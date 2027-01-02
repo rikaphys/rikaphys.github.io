@@ -15,6 +15,8 @@ import { Image } from 'astro:assets';
 import { Steps, Tabs, TabItem, FileTree, LinkCard } from '@astrojs/starlight/components';
 import VectorAddition from '@components/widgets/VectorAddition.astro';
 import TimeStep from '@components/widgets/TimeStep.astro';
+import VectorSteps from '@components/widgets/VectorSteps.astro';
+import VectorOperations from '@components/widgets/VectorOperations.astro';
 import freeBody from '@assets/free-body-diagram.svg';
 
 Everything you can use on a tutorial page. Each box holds code to copy, and the result appears right below it. The import paths work from any page.
@@ -652,9 +654,11 @@ Options go inside the tag, as `name={value}`. Leave them out to keep the default
 
 A list of numbers is written with square brackets inside the curly ones: `a={[2, 0]}` means the arrow **a** starts at x = 2, y = 0. A single number needs only the curly brackets: `step={0.3}`.
 
+In every widget y points down, as in LÖVE: a positive y goes below the x axis.
+
 ### VectorAddition
 
-The reader drags the tips of **a** and **b**. The widget draws **a + b** and shows the lengths and the dot product. As in LÖVE, y points down: a positive y goes below the x axis.
+Two draggable vectors and their sum.
 
 ```mdx wrap
 <VectorAddition />
@@ -679,7 +683,7 @@ Keep x between −4.8 and 4.8 and y between −3.3 and 3.3, for **a**, **b** and
 
 ### TimeStep
 
-A ball launched at 12 m/s and 60°. The widget draws the path simulated with semi-implicit Euler next to the exact path. y points down, so gravity is +9.81 m/s². The reader sets the time step with a slider.
+A launched ball simulated with a time step the reader sets, next to the exact path.
 
 ```mdx wrap
 <TimeStep />
@@ -698,6 +702,66 @@ With a starting time step:
 | Option | Default | What it does                                                          |
 | ------ | ------- | --------------------------------------------------------------------- |
 | `step` | `0.1`   | The starting time step in seconds, from 0.01 to 0.5. Values outside that range are ignored. |
+
+### VectorSteps
+
+A particle moved by two displacements, one step at a time.
+
+```mdx wrap
+import VectorSteps from '@components/widgets/VectorSteps.astro';
+
+<VectorSteps />
+```
+
+<VectorSteps />
+
+With other vectors:
+
+```mdx wrap
+<VectorSteps v={[3, -1]} u={[-1, 2]} />
+```
+
+<VectorSteps v={[3, -1]} u={[-1, 2]} />
+
+| Option | Default  | What it does                                                          |
+| ------ | -------- | --------------------------------------------------------------------- |
+| `v`    | `[2, 0]` | The first displacement, as `[x, y]`.                                  |
+| `u`    | `[1, 2]` | The second displacement, as `[x, y]`.                                 |
+
+Any values work: the diagram zooms to fit them.
+
+### VectorOperations
+
+Addition, subtraction, and multiplication and division by a scalar, on draggable vectors.
+
+```mdx wrap
+import VectorOperations from '@components/widgets/VectorOperations.astro';
+
+<VectorOperations />
+```
+
+<VectorOperations />
+
+Starting on another operation, with other values:
+
+```mdx wrap
+<VectorOperations v={[2, 2]} u={[-1, 1]} mode="sub" />
+
+<VectorOperations v={[1.5, -1]} mode="mul" s={-1.5} />
+```
+
+<VectorOperations v={[2, 2]} u={[-1, 1]} mode="sub" />
+
+<VectorOperations v={[1.5, -1]} mode="mul" s={-1.5} />
+
+| Option | Default  | What it does                                                          |
+| ------ | -------- | --------------------------------------------------------------------- |
+| `v`    | `[2, 0]` | Where the tip of **v** starts, as `[x, y]`.                           |
+| `u`    | `[1, 2]` | Where the tip of **u** starts, as `[x, y]`.                           |
+| `mode` | `"add"`  | The operation shown first: `"add"`, `"sub"`, `"mul"` or `"div"`. Note the quotes. |
+| `s`    | `2`      | The starting scalar for Mul and Div, from −2 to 2.                    |
+
+Keep x between −3 and 3 and y between −2 and 2; values outside are moved to the edge.
 
 ## 9. Before publishing
 

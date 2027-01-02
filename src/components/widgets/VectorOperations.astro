@@ -1,0 +1,40 @@
+---
+/**
+ * Vector addition, subtraction, and multiplication and division by a scalar,
+ * on two draggable vectors v and u.
+ *
+ * Usage in an .mdx page:
+ *   <VectorOperations />
+ *   <VectorOperations v={[2, 2]} u={[-2, -2]} mode="sub" s={1.5} />
+ */
+import './widgets.css';
+
+interface Props {
+	/** Starting tip of v, as [x, y]. y points down. */
+	v?: [number, number];
+	/** Starting tip of u, as [x, y]. */
+	u?: [number, number];
+	/** The operation shown first. */
+	mode?: 'add' | 'sub' | 'mul' | 'div';
+	/** Starting scalar for Mul and Div, from −2 to 2. */
+	s?: number;
+}
+
+const { v = [2, 0], u = [1, 2], mode = 'add', s = 2 } = Astro.props;
+---
+
+<vector-operations
+	class="widget not-content"
+	data-v={v.join(',')}
+	data-u={u.join(',')}
+	data-mode={mode}
+	data-s={s}
+>
+	<noscript>This interactive diagram needs JavaScript.</noscript>
+</vector-operations>
+
+<script>
+	import { VectorOperations } from './vector-operations';
+
+	if (!customElements.get('vector-operations')) customElements.define('vector-operations', VectorOperations);
+</script>

@@ -6,3 +6,12 @@
 .sl-markdown-content .katex svg {
 	max-width: none;
 }
+
+/* An equation wider than the page scrolls sideways in its own box, instead of widening the page on phones. */
+.sl-markdown-content .katex-display {
+	overflow-x: auto;
+	overflow-y: hidden;
+	/* Room inside the box for tall fractions, taken from KaTeX's 1em margin so the spacing stays the same. */
+	padding-block: 0.5em;
+	margin-block: 0.5em;
+}
