@@ -1,0 +1,217 @@
+---
+title: Vectors
+description: Introduction to vectors and the vector class.
+sidebar:
+  order: 1
+---
+
+import VectorSteps from '@components/widgets/VectorSteps.astro';
+import VectorOperations from '@components/widgets/VectorOperations.astro';
+import VectorDot from '@components/widgets/VectorDot.astro';
+
+Vectors are one of the most important mathematical concepts in physics. In this lesson, you will learn the basics of vector math, while building the most fundamental class in a physics engine: the vector class.
+
+### The Vector Class
+
+In physics, quantities are often categorized in one of two types: scalar or vector. Scalar quantities are those which only require one number to be defined. An example of a scalar quantity is the mass of a particle, which requires one number, for example: $1$ gram. Vector quantities require more than one number to be defined. An example of a vector quantity is the displacement of a particle, which in two dimentions requires two numbers, for example: a particle moved $x$ meter rights and $y$ meters below. Such vector can be represented as:
+
+$$
+\vec{v}=\begin{pmatrix}x\\y\end{pmatrix}
+$$
+
+In code, scalar quantities are just regular integers, floats, doubles, or, in the case of lua, plane `number` type. These obey the usual everyday mathematics of real numbers which is standard in any programing language. Vectors, on the other hand, obey their own special type of math, which is not defined in most programing languages. We thus need to create a class to hold vectors and define the math with which they operate. Since we are building a 2D engine, we will restric our class to two dimentional vectors, holding only two components.
+
+The vector class can thus be initiated from two values as:
+
+```lua
+function Vec:init(x, y)
+  self.x = x or 0
+  self.y = y or 0
+end
+```
+
+The `init()` function is called every time we create a new vector variable, so we can now create new vectors using `v = Vec(x,y)`, where `Vec()` is called the constructor of the class. The short Vec is commonly used instead of Vector due to the high frequency the class is used. If we give no argument to the constructor, `x` and `y` will hold the `nil` value, which represents the absence of any value. The operand `or` is ignored unless the first variable is `nil` or `false`, in which case it uses the second variable. In the above, it makes sure to leave the components at zero, `nil or 0 = 0`, so that `v = Vec()` can be used to create the zero vector:
+
+$$
+\vec{0}=\begin{pmatrix}0\\0\end{pmatrix}
+$$
+
+Before starting to learn about the vector arithmetic, we should define how a vector prints using the `__tosting` operator as:
+
+```lua
+function Vec.__tostring(a)
+  return "("..a.x..","..a.y..")"
+end
+```
+
+Where `..` is the concatenation operator, which joins strings. Numbers get automatically turned into strings. Now, when we try to print a vector, or try to join it to a string, a string of the form `(x,y)` will be used.
+
+### Vector Arithmetic
+
+Let's us consider a particle whose position is at coordinates $(0,0)$, like in the panel below at step 0:
+
+<VectorSteps />
+
+If the particle moves 2 meters right, it will end up at coordinates $(2,0)$. We can say that the particle displaced by the vector $\vec{v}=(2,0)$. You can see this by advancing the panel to step 1. Next, the particle moves 1 meter right and 2 meters below. You can see this in step 2, where the second displacement vector $\vec{u}=(1,2)$ was now placed at the tip of $\vec{v}$. The final coordinates are thus revealed to be $(3,2)$, which can be obtained by summing each of the components values. This leads us to define vector addition as:
+
+$$
+\vec{v}+\vec{u}=\begin{pmatrix}x\\y\end{pmatrix}+\begin{pmatrix}a\\b\end{pmatrix}=\begin{pmatrix}x+a\\y+b\end{pmatrix}
+$$
+
+The total displacement is thus given by $\vec{w}=\vec{v}+\vec{u}=(3,2)$. You can see in the panel's total section the resulting displacement. Note how the order of the sum is irrelevant. If you the particle were to move by $\vec{u}$ first and $\vec{v}$ after, its final position would still be:
+
+$$
+\vec{w}=\vec{v}+\vec{u}=\vec{u}+\vec{v}
+$$
+
+We say addiction is commutative, we can exchange its arguments. In code, we set the addition operator as:
+
+```lua
+function Vec.__add(a, b)
+  return Vec(a.x + b.x, a.y + b.y)
+end
+```
+
+You are encouraged to use the panel below to play around with setting different vectors by dragging their tips, and obtain their sum.
+
+<VectorOperations />
+
+With addition defined, we can now look into negation. The negative of a vector is defined such that summing a vector to its negative gives the zero vector:
+
+$$
+\vec{v}+\vec{u}=\vec{0}
+$$
+
+If you drag the panel's vectors to $\vec{v}=(2,2)$ and $\vec{u}=(-2,-2)$ you can see the their sum vanishing, such that the negation relation above is satisfied. Consequently, the negation operator has the effect of negating each of the vector's components as:
+
+$$
+\vec{u}=-\vec{v}=-\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}-x\\-y\end{pmatrix}
+$$
+
+In code, the unary-minus operator can be set as:
+
+```lua
+function Vec.__unm(a)
+  return Vec(-a.x, -a.y)
+end
+```
+
+Subtraction is defined as sum with the negative of the second argument:
+
+$$
+\vec{v}-\vec{u}=\vec{v}+(-\vec{u})=\begin{pmatrix}x\\y\end{pmatrix}+\begin{pmatrix}-a\\-b\end{pmatrix}=\begin{pmatrix}x-a\\y-b\end{pmatrix}
+$$
+
+You can click the Sub button on the previous panel to see a geometric interpretation of vector subtraction. The result of subtraction is a vector which connects the tips of the two vectors being subtracted. This is also called the difference between the two vectors. For our particle, subtracting the first step $\vec{v}$ from the total displacement $\vec{w}$ results what's missing from $\vec{v}$ to $\vec{w}$, which is $\vec{u}$. Note that subtraction is not commutative, since exchanging the arguments reverses the direction of the vector (it points the oposite way). We say that subtraction is anti-commutative since:
+
+$$
+\vec{w}-\vec{v}=-(\vec{v}-\vec{w})
+$$
+
+In code, we set the subtraction operator as:
+
+```lua
+function Vec.__sub(a, b)
+  return Vec(a.x - b.x, a.y - b.y)
+end
+```
+
+There are various methods of vector multiplication, also called vector products. We will learn one in the next section, and another in Part II of this tutorial. Because of this, the multiplication operator is usually reserved for multiplication between a vector and a scalar. A scalar multiplies a vector by scaling both components:
+
+$$
+s*\vec{v}=\begin{pmatrix}s*x\\s*y\end{pmatrix}
+$$
+
+This results in a vector pointing in the same direction as the original, but with magnitude scaled by the scalar, as you can test by clicking the Mul button of the panel. Note that multiplication is commutative:
+
+$$
+s*\vec{v}=\vec{v}*s
+$$
+
+In code, we need to account for both argument orderes. The multiplication operator can then be set as:
+
+```lua
+function Vec.__mul(a, b)
+  if type(a)=='number' then return Vec(a * b.x, a * b.y) end
+  if type(b)=='number' then return Vec(a.x * b, a.y * b) end
+end
+```
+
+Finnaly, division of a vector by a scalar is defined as multiplication by the inverse of the scalar:
+
+$$
+\vec{v}/s=\vec{v}*(1/s)=\begin{pmatrix}x/s\\y/s\end{pmatrix}
+$$
+
+Note that division of a scalar by a vector, or between two vectors, is not defined. You can click the Div button on the panel to see the effect of division. In code, the division operator can be set as:
+
+```lua
+function Vec.__div(a, b)
+  return Vec(a.x / b, a.y / b)
+end
+```
+
+### The Vector Dot Product
+
+The simplest way to multiply two vectors is with the vector dot product. This operation is so important, it deserves its own section. The dot product is defined by its component formula as:
+
+$$
+\vec{v}\cdot\vec{u}=\begin{pmatrix}x\\y\end{pmatrix}\cdot\begin{pmatrix}a\\b\end{pmatrix}=x*a+y*b
+$$
+
+Note that the result of dot multiplying two vector is a scalar, not a vector. The resulting scalar value represent the magnitude of both vectors, and their overlap. To understand this, let us first define the square of a vector as:
+
+$$
+v^2=\vec{v}\cdot\vec{v}=x^2+y^2
+$$
+
+Next, note that the length of a vector, also called its norm, can be calculated as:
+
+$$
+\|\vec{v}\|=\sqrt{x^2+y^2}=\sqrt{v^2}
+$$
+
+Finally, we can provide the geometric formula for the dot product:
+
+$$
+\vec{v}\cdot\vec{u}=\|\vec{v}\|\|\vec{u}\|\cos{\theta}
+$$
+
+Where $\theta$ is the angle between the two vectors. If the vectors point in the same direction, the angle is $0^\circ$, and the cosine is $1$, so the dot product is maximal, just the product of the magnitudes. If they point in oposite directions, the angle is $180^\circ$, and the cosine is $-1$, so the dot product is the negative of the product of the norms. If they point in perpendicular directions, at $90^\circ$, then the cosine is $0$, and the dot product vanishes, since there's no overlap between the vectors. You are encouraged to play around with the panel below to obtain the dot products between two vectors.
+
+<VectorDot />
+
+We can now also calculate the distance between two points in space by defining the distance between two vectors as the norm of their difference $\|\vec{v}-\vec{u}\|$. In code, we define the following functions for the dot product, squared length, and length, and distance, respectively:
+
+```lua
+function Vec:dot(a) return self.x * a.x + self.y * a.y end
+function Vec:len2() return self:dot(self) end
+function Vec:len() return math.sqrt(self:len2()) end
+function Vec:dist(a) return (a - self):len() end
+```
+
+Note that the `math.sqrt()` is relatively more expensive than the dot product. For many applications, it is then prefered to use `len2()` instead of `len()` whenever possible.
+
+### Relational Operators
+
+Lastly, we will set the relational operators. The first one is the equality operator. Mathematically, two vectors are the same if and only if its components are identical:
+
+$$
+\vec{v}=\vec{u}\Leftrightarrow x=a\wedge y=b
+$$
+
+The other relational operators are not mathematically defined for vectors, so we have some freedom in defining them in code. In this engine, we choose to define it acording to their norm:
+
+$$
+\vec{v}<\vec{u}\Leftrightarrow \|\vec{v}\|<\|\vec{u}\|
+$$
+
+But depending on the purpose of your engine, you may find other definitions convenient. In code, we can set the equal, less than, and less or equal than, operators as:
+
+```lua
+function Vec.__eq(a, b) return a.x == b.x and a.y == b.y end
+function Vec.__lt(a, b) return a:len2() < b:len2() end
+function Vec.__le(a, b) return a:len2() <= b:len2() end
+```
+
+Note that the greater than and greater or equal than become implicitly defined as negations of the above, unless explicit expressions are set. As explained before, `len2()` is used here instead of `len()` for efficiency.
